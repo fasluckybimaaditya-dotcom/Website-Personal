@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Laporan Penjualan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>Aplikasi Laporan Penjualan</header>
+
+    <div class="container">
+        <h2>Input Laporan Penjualan</h2>
+        <div class="input-group">
+            <input type="text" id="produk" placeholder="Nama Produk">
+            <input type="number" id="harga" placeholder="Harga">
+            <input type="number" id="qty" placeholder="Qty">
+            <button onclick="tambah()">Tambah</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="list"></tbody>
+        </table>
+
+        <div class="total">Total Penjualan: Rp <span id="grand">0</span></div>
+    </div>
+
+    <script>
+        let data = [];
+
+        function tambah(){
+            const produk=document.getElementById("produk").value;
+            const harga=Number(document.getElementById("harga").value);
+            const qty=Number(document.getElementById("qty").value);
+
+            if(!produk || !harga || !qty) return alert("Lengkapi semua data!");
+
+            data.push({produk,harga,qty});
+            render();
+        }
+
+        function render(){
+            let html="";
+            let grand=0;
+            data.forEach((x,i)=>{
+                const total=x.harga*x.qty;
+                grand+=total;
+                html+=`
+                    <tr>
+                        <td>${i+1}</td>
+                        <td>${x.produk}</td>
+                        <td>Rp ${x.harga.toLocaleString()}</td>
+                        <td>${x.qty}</td>
+                        <td>Rp ${total.toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById("list").innerHTML=html;
+            document.getElementById("grand").innerText=grand.toLocaleString();
+        }
+    </script>
+</body>
+</html>
